@@ -61,4 +61,4 @@ PROJECT MOTTO
 
 Per aspera ad astra.
 
-Through hardships to the stars.
+Through hardships to the stars.💫
