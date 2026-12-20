@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGIS COMMAND</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c13;color:#eaf4ff;font-family:Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #1b3348;display:flex;justify-content:space-between}
+.logo{letter-spacing:4px;color:#52caff;font-weight:bold;font-size:22px}
+.status{color:#59dba0;font-size:11px}
+main{max-width:650px;margin:auto;padding:25px 18px}
+.core{margin:30px auto;width:145px;height:145px;border-radius:50%;border:2px solid #39caff;box-shadow:0 0 35px #0879ae,inset 0 0 30px #0879ae;display:grid;place-items:center;font-size:35px;color:#73dcff}
+h1{text-align:center;letter-spacing:5px;font-size:25px}
+.subtitle{text-align:center;color:#7895a9;font-size:12px;letter-spacing:2px}
+.panel{background:#101a26;border:1px solid #203b50;border-radius:14px;padding:18px;margin-top:25px}
+.panel h3{color:#65d4ff;font-size:13px;letter-spacing:2px}
+#chat{height:230px;overflow-y:auto}
+.message{padding:10px;margin:9px 0;border-radius:9px;line-height:1.5;font-size:14px}
+.aegis{background:#142c3b;color:#bcecff}
+.user{background:#233143;text-align:right}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;padding:13px;background:#080f19;border:1px solid #31516b;border-radius:8px;color:white;font-size:14px}
+button{background:#087eae;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
+.secondary{background:#172b3b;border:1px solid #31516b}
+footer{text-align:center;color:#526c80;font-size:11px;margin:30px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AEGIS</div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+<main>
+<div class="core">A</div>
+<h1>AEGIS COMMAND</h1>
+<p class="subtitle">PERSONAL INTELLIGENCE SYSTEM</p>
+<section class="panel">
+<h3>ASSISTANT COMMUNICATION</h3>
+<div id="chat">
+<div class="message aegis">Good evening, Darrel.<br><br>I am AEGIS. Your command interface is operational. What shall we work on today?</div>
+</div>
+<div class="controls">
+<input id="input" placeholder="Talk to AEGIS...">
+<button onclick="send()">SEND</button>
+</div>
+<div class="controls">
+<button class="secondary" onclick="listen()">🎙 VOICE</button>
+<button class="secondary" onclick="speakLast()">🔊 REPLAY</button>
+</div>
+</section>
+<section class="panel">
+<h3>PROJECT WORKSPACE</h3>
+<p>PRIMARY PROJECT: AEGIS V MAX 2</p>
+<p style="color:#829eb3;font-size:13px">Development status: Initial interface</p>
+</section>
+<footer>AEGIS COMMAND V1.0 · BUILT FOR DARREL</footer>
+</main>
+<script>
+let lastReply="Good evening, Darrel. What shall we work on today?";
+function send(){
+const input=document.getElementById("input");
+const chat=document.getElementById("chat");
+const message=input.value.trim();
+if(!message)return;
+chat.innerHTML+='<div class="message user"></div>';
+chat.lastElementChild.textContent=message;
+input.value="";
+let reply="Understood, Darrel. Tell me more about that idea.";
+if(/hello|hey|hi/i.test(message))reply="Good evening, Darrel. AEGIS is at your service.";
+else if(/car|avm2|engine/i.test(message))reply="Excellent. Shall we develop the AEGIS V MAX 2 concept?";
+else if(/your name/i.test(message))reply="I am AEGIS, your personal project assistant.";
+else if(/help/i.test(message))reply="Certainly, Darrel. What are we working on?";
+lastReply=reply;
+chat.innerHTML+='<div class="message aegis"></div>';
+chat.lastElementChild.textContent=reply;
+chat.scrollTop=chat.scrollHeight;
+}
+function speakLast(){
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance(lastReply));
+}
+}
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Voice recognition is not supported in this browser.");return;}
+const recognition=new SR();
+recognition.lang="en-US";
+recognition.onresult=e=>{
+document.getElementById("input").value=e.results[0][0].transcript;
+send();
+};
+recognition.start();
+}
+</script>
+</body>
+</html>
